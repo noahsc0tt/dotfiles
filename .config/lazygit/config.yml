@@ -42,4 +42,4 @@ os:
   editAtLineAndWait: 'env NO_AUTOSESSION=1 nvim --wait +{{line}} {{filename}}'
   editInTerminal: true
   openDirInEditor: 'env NO_AUTOSESSION=1 nvim {{dir}}'
-  # shellFunctionsFile: ~/.oh-my-zsh/custom/aliases.zsh
+  # shellFunctionsFile: ~/.oh-my-zsh/custom/aliases.zsh # doesn't work for zsh
