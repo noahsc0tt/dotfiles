@@ -107,8 +107,8 @@ esc    brdn   brup   bldn    brdn  _   _   prev   pp   next   mute  vold  volu
  _    _   _   _   _   _   _   _   _   _   _  _  _
  _   _    _    _    _    _    _    _    _    _    _    _    _    _
  _    S-1    S-2    S-3    S-4    S-5    S-6    S-7    S-8    S-/    S-p    \    _
- bspc   S-;    -    S-[    S-9    S--    =    S-0    S-]    S-=    (tap-hold-press $tap-time $hold-time ; (multi lalt lsft (layer-toggle src)))    _    _   _
- _   (tap-hold-press $tap-time $hold-time ` (multi lalt lmet (layer-toggle src)))  `  S-`    S-\    S-'    [    ]    '    S-,    S-.    _    _   _
+ bspc   S-;    -    S-[    S-9    S--    =    S-0    S-]    S-=    (tap-hold-press $tap-time $hold-time ; (multi lalt lsft (layer-toggle src)))    _    nubs   _
+ _   (tap-hold-press $tap-time $hold-time ` (multi lalt lmet (layer-toggle src)))  `  S-`    S-,    S-'    [    ]    '    S-.    S-\    _    _   _
  _   _  _ _           _             _ _ _    _    _
  )
 
