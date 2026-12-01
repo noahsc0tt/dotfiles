@@ -196,7 +196,7 @@ enabled = true
 log_level = "off"
 
 [screensaver]
-enabled = true
+enabled = false
 idle_minutes = 5
 effect = "highlight"
 

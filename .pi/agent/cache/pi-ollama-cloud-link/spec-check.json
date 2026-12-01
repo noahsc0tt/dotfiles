@@ -1,6 +1,6 @@
 {
-  "checkedAt": 1793885779206,
-  "verdict": "current",
+  "checkedAt": 1795897468212,
+  "verdict": "changed",
   "localSha": "61b78c723b1442953383ce9fa16e3640cd4d7c8f",
   "files": {
     "docs/openapi.yaml": "61b78c723b1442953383ce9fa16e3640cd4d7c8f",
@@ -9,5 +9,7 @@
     "docs/api/balance.mdx": "2d6c40faa05e3b07b788afaa3937560ad7af5a7f",
     "docs/api/cloud-usage.mdx": "6ea3ef4bd05253e06dfa3e5fdb8430c1336d2350"
   },
-  "changedFiles": []
+  "changedFiles": [
+    "docs/api/openai-compatibility.mdx"
+  ]
 }
