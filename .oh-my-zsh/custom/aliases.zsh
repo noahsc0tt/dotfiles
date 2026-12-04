@@ -550,7 +550,7 @@ function typing() {
   if [ $# -eq 0 ]; then
     ttyper
   else
-    typtea start --lang "$@"
+    ttyper -l "$@"
   fi
 }
 
