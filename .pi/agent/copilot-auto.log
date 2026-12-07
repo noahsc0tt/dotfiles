@@ -21,3 +21,21 @@
 2026-10-21T20:43:50.616Z route: gpt-5.3-codex via router (no_reasoning, confidence 0.72)
 2026-10-21T21:08:42.260Z session opened: available=[mai-code-1.1-flash, gpt-5.3-codex] discounted_costs={"gpt-5.3-codex":0.1,"mai-code-1.1-flash":0.1}
 2026-10-21T21:08:42.673Z route: mai-code-1.1-flash via router (no_reasoning, confidence 0.83)
+2026-12-04T19:08:02.727Z session opened: available=[mai-code-2-flash, gpt-5.3-codex] discounted_costs={"gpt-5.3-codex":0.1,"mai-code-2-flash":0.1}
+2026-12-04T19:08:03.219Z route: mai-code-2-flash via router (no_reasoning, confidence 0.98)
+2026-12-04T19:08:15.160Z doctor ok
+Copilot Auto doctor
+
+Auth
+  Login: Pi's github-copilot provider
+  API base: https://api.individual.githubcopilot.com
+
+Routing
+  GitHub Copilot models available in Pi: 6
+  Auto pool returned by GitHub: 2
+  Auto pool models: mai-code-2-flash, gpt-5.3-codex
+  Pi-available matches in pool: 1
+  Matching models: mai-code-2-flash
+  Default route (first available pool model): mai-code-2-flash
+  Router endpoint: https://api.individual.githubcopilot.com/models/session/intent
+  Last router outcome: mai-code-2-flash via router (no_reasoning, confidence 0.98)

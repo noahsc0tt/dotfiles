@@ -715,7 +715,7 @@ alias down="aria2c"
 alias img="magick"
 
 function stand() {
-  local f="$HOME/Documents/teleios/standup.txt"
+  local f="$HOME/work/teleios/standup.txt"
   cat >> "$f" <<EOF
 
 --- $(date +"%a %d %b")
