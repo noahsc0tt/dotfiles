@@ -176,7 +176,7 @@ enabled = false
 [appearance.selection]
 bold = true
 multi_format = "plain"
-copy_entry = "cursor"
+copy_entry = "center"
 
 [hints]
 all_panes = true

@@ -84,7 +84,7 @@
     @navly    q    w    e    r    t    y    u    i    o    p    @launch caps
     @ctrl   a    s    d    f    g    h    j    k    l    @shift    @apply    \ ret
     @srcly   @cmd    z    x    c    v    b    n    m    ,    .    /    up   rsft
-    fn     @shift2  ralt    @symly        spc             @numly ralt left    down    right
+    (layer-toggle fn)     @shift2  ralt    @symly        spc             @numly ralt left    down    right
 )
 
 (deflayer src
