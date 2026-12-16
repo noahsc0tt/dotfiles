@@ -2,7 +2,9 @@
   "autocompleteMaxVisible": 10,
   "defaultProvider": "ollama-cloud",
   "defaultModel": "gemma4:31b",
-  "defaultTools": ["+codemode"],
+  "defaultTools": [
+    "+codemode"
+  ],
   "defaultThinkingLevel": "high",
   "doubleEscapeAction": "tree",
   "extensions": [
@@ -29,7 +31,9 @@
     "npm:pi-ollama-cloud-link",
     "npm:pi-antigravity",
     "npm:pi-vim",
-    "npm:pi-fast-tui"
+    "npm:pi-fast-tui",
+    "npm:@dietrichgebert/ponytail",
+    "npm:@ff-labs/pi-fff"
   ],
   "terminal": {
     "showTerminalProgress": true

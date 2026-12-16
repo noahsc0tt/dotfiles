@@ -53,7 +53,7 @@ export LS_COLORS="${LS_COLORS}:ow=01;34:tw=01;34"
 
 export DISABLE_AUTO_TITLE="true"
 
-export ENABLE_CORRECTION="true"
+export ENABLE_CORRECTION="false"
 
 # Uncomment the following line to display red dots whilst waiting for completion.
 # You can also set it to another string to have that shown instead of the default red dots.
@@ -80,7 +80,7 @@ export plugins=(
     fzf-tab
     # web-search
     copybuffer # no clue
-    # zsh-autosuggestions
+    zsh-autosuggestions
     fast-syntax-highlighting
     # history-substring-search
     alias-finder # not sure what this does
