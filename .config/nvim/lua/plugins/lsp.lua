@@ -85,7 +85,7 @@ return {
             vim.lsp.enable('ts_ls')
             vim.lsp.enable('jsonls')
             vim.lsp.enable('html')
-            vim.lsp.enable('taplo')
+            vim.lsp.enable('tombi')
 
             vim.lsp.config('sqls', { capabilities = capabilities })
             vim.lsp.enable('sqls')
