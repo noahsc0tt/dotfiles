@@ -53,7 +53,7 @@ export LS_COLORS="${LS_COLORS}:ow=01;34:tw=01;34"
 
 DISABLE_AUTO_TITLE="true"
 
-ENABLE_CORRECTION="true"
+ENABLE_CORRECTION="false"
 
 # Uncomment the following line to display red dots whilst waiting for completion.
 # You can also set it to another string to have that shown instead of the default red dots.
@@ -176,6 +176,13 @@ flip() {
 #prompt fade red
 
 
+# fnm (Node version manager) - must come before anything that calls node/npm
+FNM_PATH="$HOME/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="$FNM_PATH:$PATH"
+  eval "$(fnm env --use-on-cd --shell zsh)"
+fi
+
 export NODE_PATH=$NODE_PATH:$(npm root -g)
 
 export PATH="/Users/nscott/.bun/bin:$PATH"
@@ -239,6 +246,7 @@ export PATH=$PATH:~/.local/bin
 export PATH="$HOME/.dotnet:$PATH"
 export DOTNET_ROOT="$HOME/.dotnet"
 export PATH="$PATH:/home/noahscott/.dotnet/tools"
+export MSBUILDTERMINALLOGGER=off
 
 [ -f "/home/noahscott/.ghcup/env" ] && . "/home/noahscott/.ghcup/env" # ghcup-env
 
@@ -256,3 +264,8 @@ PS1+=$'%{\e]133;B\a%}'
 # opencode
 export PATH=/home/noahscott/.opencode/bin:$PATH
 export PATH="$HOME/.npm-global/bin:$PATH"
+
+# Pi
+export PATH="/home/noahscott/.pi/agent/bin:$PATH"
+# Use real path so npm --prefix doesn't see a symlink (avoids nested lockfile entries)
+export PI_CODING_AGENT_DIR="$HOME/dotfiles/.pi/agent"

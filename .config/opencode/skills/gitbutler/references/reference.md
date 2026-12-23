@@ -12,7 +12,7 @@ Agent-focused reference for useful `but` commands.
 - [Remote Operations](#remote-operations) - `push`, `pull`, `pr`, `merge`
 - [Workspace Maintenance](#workspace-maintenance) - `clean`, `worktree`
 - [History & Undo](#history--undo) - `undo`, `oplog`
-- [Setup & Configuration](#setup--configuration) - `setup`, `teardown`, `config`, `update`, `skill`
+- [Configuration](#configuration) - `init`, `teardown`, `config`, `update`, `skill`
 - [Selected Options](#selected-options)
 
 ## Inspection (Understanding State)
@@ -186,6 +186,12 @@ Create a commit. Changes are positional CLI IDs; where the commit goes is a flag
 but commit -b <branch> -m "message"          # Commit ALL uncommitted changes of this checkout to branch
 but commit -b <branch> -m "message" <id> <id>  # Commit specific files or hunks by CLI ID
 but commit -b <branch> -m "msg" -m "body"    # Repeat -m; parts joined by a blank line
+but commit -b <branch> -F - <<'EOF'          # Multiline message from stdin; quotes and $ kept as written
+Subject
+
+Body
+EOF
+but commit -b <branch> -F <file>             # Message from a file outside the repository
 but commit --above <target> -m "message" <id>  # Place the commit above a commit or branch
 but commit --below <target> -m "message" <id>  # Place the commit below a commit or branch
 but commit --above <branch> -b <new-name> -m "message"  # Commit on a new named branch above it
@@ -201,7 +207,7 @@ but commit --empty -b <branch> -m "message"  # Insert an empty commit
 
 **Important:** `but commit -b <branch> -m "msg"` with no IDs commits ALL uncommitted changes. Pass IDs to commit only specific files or hunks.
 
-Running `but commit` from inside a worktree acts on the main workspace, exactly as from the main worktree: bare `but commit` takes the main worktree's changes, and `but commit <worktree>:@` takes that worktree's own changes. Worktrees require the experimental worktree flag. `but setup` refuses to run from a worktree.
+Running `but commit` from inside a worktree takes that worktree's changes and commits them to the branch it has checked out; `but commit <worktree>:@` names them from anywhere. A new unstacked branch (`-b <new-name>` or bare `-b`) is refused there: create it with `but branch new <name> --above <worktree-branch>` first, which makes it the worktree's checkout. Worktrees require the experimental worktree flag.
 
 **Committing specific files or hunks:** Start with `but diff` for selective dirty commits, then pass CLI IDs as positional arguments:
 - **File IDs** from `but diff` or `but status -fv`: commits entire files
@@ -255,6 +261,8 @@ need no flag:
 
 ```bash
 -m "msg"                # New message; repeat -m to append paragraphs
+-F -                    # New message from stdin (heredoc); quotes and $ kept as written
+-F <file>               # New message from a file outside the repository
 --no-message            # No message
 -u, --use-target-message  # Keep the target's message, drop the sources'
 --use-source-message      # Keep the sources' message, drop the target's
@@ -317,21 +325,27 @@ or `--unstack` to name the new branch; omit it for a generated name. This does n
 existing branch: naming is not supported when stacking or unstacking a branch source.
 
 For committed-change sources, `-m/--message` sets the new commit's message; repeat `-m` to
-join paragraphs with blank lines. Without it, the new commit has an empty message and no editor
-opens. `-m` is rejected when moving whole commits or branches.
+join paragraphs with blank lines, or read it with `-F -` (stdin) or `-F <file>`. Without either,
+the new commit has an empty message and no editor opens. `-m` and `-F` are rejected when moving
+whole commits or branches.
 
 ### `but split <SOURCES>...`
 
 Move selected committed files/hunks into a new commit immediately above their source.
 Files and hunks may be mixed, but must come from one commit. Unselected changes and the original
 message stay in the source. Use `-m/--message` to set the new commit's message directly rather
-than rewording afterward. Repeated `-m` values are joined with blank lines; omitting it creates
-an empty-message commit without opening an editor.
+than rewording afterward, or `-F -` / `-F <file>` to read it. Repeated `-m` values are joined
+with blank lines; omitting both creates an empty-message commit without opening an editor.
 
 ```bash
 but diff <commit-id>                              # Read committed file/hunk IDs
 but split <commit-id>:<file-id> -m "Extract file"   # Split a file
 but split <commit-id>:<file-id>:<hunk-id> -m "Extract hunk" # Split a hunk
+but split <commit-id>:<file-id> -F - <<'EOF'        # Split a file, message from stdin
+Extract file
+
+Why it moved
+EOF
 ```
 
 ### `but uncommit <SOURCES>...`
@@ -387,7 +401,7 @@ When commits have conflicts (history-editing commands warn about newly conflicte
 
 ### `but resolve <commit>`
 
-Enter resolution mode for a conflicted commit.
+Enter resolution mode for a conflicted commit. Requires a GitButler workspace; when a branch is checked out, the error directs you to `but switch --workspace`. Agents can use `but resolve apply` instead to resolve conflicts without changing HEAD.
 
 ```bash
 but resolve <commit-id>
@@ -483,6 +497,11 @@ but pull --update=worktrees   # Rebase only the worktrees based on the target
 `--update` takes a comma-separated list and defaults to `worktrees,workspace`. A worktree based on
 an applied branch shares that branch's commits, so it is rebased with `workspace`.
 
+When the target branch has no upstream (e.g. the repository has no remote), there is nothing to
+fetch: `but pull` updates the branches onto the local target branch instead, for example after
+branches were merged into `main` with `git merge`. Its output then lists the new commits on the
+target branch, and removed branches as "has been merged into <target> and removed".
+
 Run `but pull` directly for a straightforward update; its output reports the result and `but undo`
 reverts it. Use `--check` first when the user or repository policy requires a preview without
 updating, or when an applied branch was just merged upstream: `but pull` removes only branches
@@ -495,7 +514,12 @@ Create and manage pull requests.
 
 ```bash
 but pr new <branch-selector> -m "Title..."        # Push branch and create PR (recommended); first message line is title, rest is description
-but pr new <branch-selector> -F pr_message.txt    # Use file: first line is title, rest is description
+but pr new <branch-selector> -F - <<'EOF'         # From stdin: first line is title, rest is description
+Title
+
+Description
+EOF
+but pr new <branch-selector> -F <file>            # From a file outside the repository, same format
 but pr new <branch-selector> -t     # Use default content (commit message), skip prompts
 but pr new <branch-selector> --draft  # Create as draft
 but pr new <branch-selector> --no-hooks  # Bypass pre-push hooks (--no-verify also works)
@@ -531,9 +555,10 @@ project-local and shared with Desktop.
 ### `but merge <branch>`
 
 Merge a branch directly onto the target (e.g. `origin/master`), skipping a pull request. Fast-forwards
-when possible, otherwise makes a signed merge commit; for a `gb-local` target it moves the refs
-locally. Then reconciles the remaining branches like `but pull`, and deletes each landed branch's
-copy on the push remote (only when fully contained in the landed target), reported as
+when possible, otherwise makes a signed merge commit; when the target branch has no upstream (e.g.
+the repository has no remote), or for a `gb-local` target, it moves the refs locally. Then
+reconciles the remaining branches like `but pull`, and deletes each landed branch's copy on the
+push remote (only when fully contained in the landed target), reported as
 `Deleted <remote>/<branch> (landed)`. In single-branch mode, merging the checked-out branch then
 checks out the target branch, or a generated branch when the target can't be reused;
 `Checked out <branch>.` names the branch actually checked out.
@@ -541,10 +566,13 @@ checks out the target branch, or a generated branch when the target can't be reu
 ```bash
 but merge <branch-selector> --yes                  # Merge onto the target (--yes required non-interactively)
 but merge <branch-selector> --no-ff --yes          # Force a merge commit instead of fast-forwarding
+but merge <branch-selector> --ff-only --yes        # Refuse unless the target can be fast-forwarded
 but merge <top-branch> --whole-stack --yes   # Merge an entire stack by naming its top segment
 ```
 
-Direct target updates are hard to reverse, so confirmation is required (agents must pass `--yes`).
+Updating a target that has an upstream is hard to reverse, so confirmation is required (agents
+must pass `--yes`). A target without an upstream is merged without asking, and `but undo` reverts
+the merge; `--yes` is accepted there too, so always passing it is safe.
 A branch stacked on other segments is refused (its tip would also publish them); `--whole-stack`
 is the explicit opt-in, and only the stack's top segment can be named with it.
 
@@ -580,8 +608,6 @@ but worktree remove [-f] <id|name> # Like `git worktree remove`; `-f` for uncomm
 ```
 
 `new` generates a branch name when omitted. `--above <COMMIT>` (`-A`) starts the new branch at that commit instead of the workspace base; branch targets and conflicted commits are refused. Checkouts live under `~/.gitbutler-worktrees/<repo-dir-basename>/`.
-
-On macOS, `new` accepts `--create-mode <cow|checkout>` to tune how worktrees are populated with files. `cow` clones source worktree files, including ignored files, in order to speed up builds in the new worktree and reduce disk usage. `checkout` performs a standard checkout, and is the default mode.
 
 Worktrees are listed most recently updated first, as `id name (refs/heads/branch) - path`, with the branch shown only when it differs from the worktree name. Archiving is a GitButler-only state; none of these take part in `but undo`.
 
@@ -619,26 +645,17 @@ Restore to a specific oplog snapshot.
 but oplog restore <snapshot-id>
 ```
 
-## Setup & Configuration
+## Configuration
 
-### `but setup`
+### `but init`
 
-Initialize GitButler in current git repository.
+Create an empty Git repository.
 
 ```bash
-but setup
-but setup --init              # Also initialize a new git repo if none exists
+but init                      # Initialize the current directory
+but init --commit             # Initialize the current directory with an initial empty commit
+but -C path/to/repo init      # Create and initialize another directory
 ```
-
-Converts a regular Git repository to the managed GitButler workspace model. Use `--init` in
-non-interactive environments (CI/CD) to ensure a Git repository exists before setup. When the
-experimental single-branch feature is enabled, normal CLI use does not require this command: the
-repository is registered and its target is inferred lazily without checking out
-`gitbutler/workspace` or installing setup hooks.
-
-Rerunning `but setup` on an already-configured project also repairs a missing default target — for
-example if `virtual_branches.toml` was reset while the target survived in Git config — so it is the
-recovery path when target configuration looks broken.
 
 ### `but teardown`
 

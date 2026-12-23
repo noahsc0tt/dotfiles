@@ -957,7 +957,7 @@ return {
                         win = {
                             input = {
                                 keys = {
-                                    ["<c-bs>"] = { "bufdelete", mode = { "n", "i" } },
+                                    ["<C-Del>"] = { "bufdelete", mode = { "n", "i" } },
                                     ["<bs>"] = { "bufdelete", mode = { "n", } },
                                 },
                             },
@@ -999,7 +999,7 @@ return {
                         win = {
                             input = {
                                 keys = {
-                                    ["<c-bs>"] = { "git_branch_del", mode = { "n", "i" } },
+                                    ["<C-Del>"] = { "git_branch_del", mode = { "n", "i" } },
                                     ["<bs>"] = { "git_branch_del", mode = { "n", } },
                                     ["<c-n>"] = { "git_branch_add", mode = { "n", "i" } },
                                     ["n"] = { "git_branch_add", mode = { "n", } },

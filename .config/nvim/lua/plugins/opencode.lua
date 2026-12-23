@@ -72,7 +72,7 @@ return {
                 },
                 session_picker = {
                     rename_session = { '<C-r>' }, -- Rename selected session in the session picker
-                    delete_session = { '<C-BS>' }, -- Delete selected session in the session picker
+                    delete_session = { '<C-Del>' }, -- Delete selected session in the session picker
                     new_session = { '<C-n>' }, -- Create and switch to a new session in the session picker
                 },
                 timeline_picker = {

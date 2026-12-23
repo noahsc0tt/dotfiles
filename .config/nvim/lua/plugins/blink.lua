@@ -38,7 +38,7 @@ return {
             keymap = {
                 preset = 'none',
 
-                ['<C-d>'] = { 'show_documentation', 'hide_documentation' },
+                ['<C-S-d>'] = { 'show_documentation', 'hide_documentation' },
                 ['<C-Esc>'] = { 'hide', 'fallback' },
                 ['<C-c>'] = { 'cancel', 'fallback' },
                 ['<C-f>'] = { 'accept', 'fallback' },

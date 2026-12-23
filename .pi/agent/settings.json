@@ -1,18 +1,20 @@
 {
   "autocompleteMaxVisible": 10,
-  "defaultProvider": "ollama-cloud",
-  "defaultModel": "gemma4:31b",
+  "defaultProvider": "github-copilot",
+  "defaultModel": "claude-sonnet-5.5",
+  "defaultTools": [
+    "+codemode"
+  ],
   "defaultThinkingLevel": "high",
   "doubleEscapeAction": "tree",
   "extensions": [
     "+builtin:mcp"
   ],
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.8.0",
   "packages": [
     "npm:pi-caveman",
     "npm:pi-ask-user",
     "npm:pi-subagents",
-    "npm:pi-lens",
     "npm:@plannotator/pi-extension",
     {
       "extensions": [
@@ -23,10 +25,11 @@
     "npm:pi-markdown-preview",
     "npm:pi-web-access",
     "npm:pi-nvim",
-    "npm:pi-github-copilot-auto",
     "npm:@gotgenes/pi-permission-system",
-    "npm:pi-ollama-cloud-link",
-    "npm:pi-antigravity"
+    "npm:pi-vim",
+    "npm:pi-fast-tui",
+    "npm:@dietrichgebert/ponytail",
+    "npm:@ff-labs/pi-fff"
   ],
   "terminal": {
     "showTerminalProgress": true
@@ -34,5 +37,12 @@
   "treeFilterMode": "default",
   "steeringMode": "one-at-a-time",
   "tuiMode": "fullscreen",
-  "fullscreenExitOutput": "transcript"
+  "fullscreenExitOutput": "transcript",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.2",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "46.1.1",
+    "{\"source\":\"npm:pi-fast-tui\",\"scope\":\"user\"}": "0.9.0"
+  }
 }

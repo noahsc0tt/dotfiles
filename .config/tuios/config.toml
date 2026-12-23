@@ -141,6 +141,14 @@ new_window_follow_ssh = true
 max_fps = 60
 zoom_size = 95
 dim_unfocused = 50
+dock_prefix_indicator = "pill"
+dock_mode_icon_tiling = ""
+dock_mode_icon_terminal = ""
+click_to_type = "single"
+auto_enter_terminal_on_focus = "off"
+
+scroll_column_width = 95
+scroll_column_max = 95
 
 [startup]
 tiled = true
@@ -177,7 +185,8 @@ enabled = false
 [appearance.selection]
 bold = true
 multi_format = "plain"
-copy_entry = "cursor"
+copy_entry = "center"
+flash_style = "diagonal"
 
 [hints]
 all_panes = true
@@ -197,20 +206,20 @@ enabled = true
 log_level = "off"
 
 [screensaver]
-enabled = true
+enabled = false
 idle_minutes = 5
-effect = "random"
+effect = "highlight"
 
 
 [keybindings]
-leader_key = "ctrl+w"
+leader_key = "ctrl+s"
 
 [keybindings.global]
 command_palette = []
 launcher = ["alt+space"]
 
 [keybindings.prefix_mode]
-prefix_exit_mode = ["ctrl+esc"]
+prefix_exit_mode = ["ctrl+esc", "w"]
 choose_buffer = ["p"]
 choose_tree = ["/"]
 hints = ["F"]
@@ -234,8 +243,6 @@ prefix_last_message = ["M"]
 prefix_layout = ["L"]
 prefix_minimize = ["m"]
 prefix_rotate_split = ["R"]
-prefix_next_attention = ["o"]
-prefix_next_finished = ["O"]
 prefix_next_window = ["tab"]
 prefix_prev_window = ["shift+tab"]
 prefix_quit = ["q"]
@@ -256,14 +263,15 @@ switch_workspace_9 = ["9", "ctrl+9"]
 workspace_prefix_rename = ["r", "ctrl+r"]
 
 prefix_selection = ["v", "ctrl+v"]
-prefix_session_switcher = ["s", "ctrl+s"]
+prefix_session_switcher = ["s"]
 prefix_settings = [","]
 prefix_split_horizontal = ["-"]
 prefix_split_vertical = ["|", "\\"]
 prefix_tape = ["t"]
 prefix_transfers = ["u"]
-prefix_workspace = ["e", "ctrl+e"]
-prefix_workspace_switcher = ["E"]
+prefix_workspace = ["ctrl+e"]
+prefix_workspace_switcher = ["e"]
+edit_scrollback = ["E"]
 
 terminal_focus_left = ["h", "ctrl+h"]
 terminal_focus_down = ["j", "ctrl+shift+j"]
@@ -291,6 +299,8 @@ prefix_window = []
 prefix_keybinds = []
 prefix_rename_window = []
 paste_buffer = []
+prefix_next_attention = []
+prefix_next_finished = []
 
 prefix_toggle_other_rail = []
 prefix_toggle_sidebar = []
@@ -312,7 +322,7 @@ prefix_select_9 = []
 [keybindings.window_management]
 enter_terminal_mode = ["esc"]
 close_window = ["d"]
-copy_selection = ["c"]
+copy_selection = ["y"]
 focus_sidebar = ["b"]
 last_pane = ["p"]
 minimize_window = ["m"]
@@ -338,8 +348,12 @@ select_window_9 = ["9"]
 start_screensaver = ["s"]
 toggle_tiling = ["t"]
 toggle_pip = ["P"]
+focus_rail_pane = []
 toggle_zoom = ["f"]
 
+scroll_consume = ["c"]
+scroll_expel = ["e"]
+scroll_maximise = ["=", "ctrl+m"]
 
 [keybindings.workspace_prefix]
 workspace_prefix_cancel = ["esc"]
@@ -373,7 +387,7 @@ move_workspace_right = ["l"]
 close_workspace = ["d", "ctrl+d"]
 
 [keybindings.layout]
-equalize_splits = ["="]
+equalize_splits = []
 focus_down = ["j"]
 focus_up = ["k"]
 preselect_down = ["opt+j"]
@@ -408,7 +422,7 @@ resize_pane_down_5 = ["J", "ctrl+shift+j"]
 
 [keybindings.mode_control]
 enter_terminal_mode = ["i", "enter"]
-enter_window_mode = ["ctrl+esc"]
+enter_window_mode = ["ctrl+esc", "w"]
 # hold_window_mode = ["ctrl+e"]
 open_keybind_presets = ["U"]
 open_settings = [","]
@@ -502,12 +516,13 @@ agent_subagents = ["space"]
 agent_unread = ["u"]
 
 [keybindings.inbox]
-inbox_agents = ["a", "ctrl+f"]
+inbox_write = ["w"]
 inbox_close = ["esc", "q"]
-inbox_deny_reason = ["n"]
+inbox_deny_reason = ["R"]
+inbox_new_agent = ["n"]
 inbox_detail_down = ["J"]
 inbox_detail_up = ["K"]
-inbox_dismiss = ["d", "delete", "backspace"]
+inbox_dismiss = ["delete", "backspace"]
 inbox_down = ["j", "down", "ctrl+n"]
 inbox_filter = ["f"]
 inbox_first = ["g", "home"]
@@ -519,8 +534,8 @@ inbox_page_up = ["ctrl+u"]
 inbox_pass_on = ["p"]
 inbox_peek = ["space"]
 inbox_reply = ["r"]
-inbox_resume = ["y"]
-inbox_review = ["v"]
+inbox_resume = ["ctrl+enter"]
+inbox_review = ["d"]
 inbox_select = ["/"]
 inbox_show_snoozed = ["S"]
 inbox_snooze = ["z"]
@@ -716,3 +731,6 @@ switch_workspace_6 = ["opt+6"]
 switch_workspace_7 = ["opt+7"]
 switch_workspace_8 = ["opt+8"]
 switch_workspace_9 = ["opt+9"]
+
+[panes]
+navigator_layout = "tree"
